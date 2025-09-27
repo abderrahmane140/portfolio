@@ -14,7 +14,7 @@ function App() {
   return (
 <div
       onMouseMove={handleMouseMove}
-      className="relative bg-slate-900 flex flex-col md:flex-row items-center md:items-start justify-around md:h-screen md:overflow-hidden"
+      className="relative bg-slate-900 flex flex-col md:flex-row items-center md:items-start lg:items-center justify-around md:h-screen md:overflow-hidden"
     >
       {/* 🔦 Spotlight overlay */}
       <div

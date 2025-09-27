@@ -1,8 +1,12 @@
 export default function About() {
   return (
-    <section id="about" className="min-h-screen flex items-center px-4 py-10">
-      <div className="flex flex-col justify-center gap-6 mb-6  text-gray-400 opacity-80 max-w-4xl">
-        <p className="text-sm md:text-base leading-relaxed">
+    <section
+      id="about"
+      className="min-h-screen flex items-center px-4 py-10"
+    >
+      <div className="flex flex-col justify-center gap-3 mb-6 text-gray-400 opacity-80 max-w-4xl">
+        
+        <p className="text-sm md:text-base leading-normal lg:leading-8">
           I’m a full-stack developer passionate about crafting seamless digital
           experiences that blend innovation with usability. I specialize in
           building dynamic, scalable web applications with a focus on
@@ -12,7 +16,7 @@ export default function About() {
           reliability and efficiency.
         </p>
 
-        <p className="text-sm md:text-base leading-relaxed">
+        <p className="text-sm md:text-base leading-normal lg:leading-8">
           Beyond my development work, I have a strong inclination to share the
           knowledge I've accumulated throughout my journey in Web Development.
           You're invited to connect with me on{" "}
@@ -29,7 +33,7 @@ export default function About() {
           imparting my expertise and experiences.
         </p>
 
-        <p className="text-sm md:text-base leading-relaxed">
+        <p className="text-sm md:text-base leading-normal lg:leading-8">
           I'm open to Job opportunities where I can contribute, learn, and grow.
           If you have a good opportunity that matches my skills and experience,
           then don't hesitate to{" "}
