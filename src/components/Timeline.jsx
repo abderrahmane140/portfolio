@@ -46,8 +46,8 @@ export const Timeline = ({
 
             <div className="relative w-full pl-20 pr-4 md:pl-4">
               <div className="block mb-4 text-2xl font-bold text-left text-neutral-300 md:hidden ">
-                <h3>{item.date}</h3>
-                <h3>{item.job}</h3>
+                <h3 className="mb-2">{item.date}</h3>
+                <h3 className="text-sm md:text-md">{item.job}</h3>
               </div>
               {item.contents.map((content, index) => (
                 <p className="mb-3 font-normal text-neutral-400" key={index}>

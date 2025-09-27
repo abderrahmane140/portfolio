@@ -40,7 +40,7 @@ export const data =[
 export const experiences = [
   {
     title: "Web Developer",
-    job: "Full Stack Developer internship",
+    job: "Internship - SMART SERVICES & TOOLS",
     date: "May 2025- Jun 2023",
     contents: [
       "Development of an educational course scraping application using Laravel.",
@@ -50,7 +50,7 @@ export const experiences = [
   },
   {
     title: "Web Developer",
-    job: "Freelance",
+    job: "Freelance - Networx",
     date: "Feb 2023- May 2024",
     contents: [
       "Design of a product and order management application for a B2B e-commerce website.",
@@ -60,8 +60,8 @@ export const experiences = [
   },
   {
     title: "Web Developer",
-    job: "Full Stack Developer internship",
-    date: "Mar 2024-Apr 2024",
+    job: "Internship - BC SKILLS",
+    date: "Fer 2024-Apr 2024",
     contents: [
       "Development of a car rental application using Laravel (backend) and React.js (frontend).",
       "Created secure RESTful APIs to manage users, vehicles, and reservations.",
