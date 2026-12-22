@@ -1,10 +1,11 @@
-"use client";;
+import { useReveal } from "../useReveal";
 import { useScroll, useTransform, motion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 
 export const Timeline = ({
   data
 }) => {
+  const reveal = useReveal();
   const ref = useRef(null);
   const containerRef = useRef(null);
   const [height, setHeight] = useState(0);
@@ -44,7 +45,7 @@ export const Timeline = ({
               </div>
             </div>
 
-            <div className="relative w-full pl-20 pr-4 md:pl-4">
+            <motion.div {...reveal()} className="relative w-full pl-20 pr-4 md:pl-4">
               <div className="block mb-4 text-2xl font-bold text-left text-neutral-300 md:hidden ">
                 <h3 className="mb-2">{item.date}</h3>
                 <h3 className="text-sm md:text-md">{item.job}</h3>
@@ -54,7 +55,7 @@ export const Timeline = ({
                   {content}
                 </p>
               ))}
-            </div>
+            </motion.div>
           </div>
         ))}
         <div

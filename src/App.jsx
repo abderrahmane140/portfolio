@@ -1,45 +1,47 @@
-import { useState } from "react";
+import { MotionConfig, motion, useMotionValue, useReducedMotion, useScroll, useSpring } from "motion/react";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 
 function App() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e) => {
-    setPosition({ x: e.clientX, y: e.clientY });
-  };
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const x = useMotionValue(-500);
+  const y = useMotionValue(-500);
+  const spring = { stiffness: 230, damping: 30 };
+  const left = useSpring(x, spring);
+  const top = useSpring(y, spring);
 
   return (
-<div
-      onMouseMove={handleMouseMove}
-      className="relative bg-slate-900 flex flex-col md:flex-row items-center md:items-start lg:items-center justify-around md:h-screen md:overflow-hidden"
-    >
-      {/* 🔦 Spotlight overlay */}
+    <MotionConfig reducedMotion="user">
       <div
-        className="pointer-events-none fixed inset-0 z-10"
-        style={{
-          background: `radial-gradient(
-            200px circle at ${position.x}px ${position.y}px,
-            rgba(196, 181, 253, 0.1),
-            transparent 90%
-          )`,
+        onMouseMove={event => {
+          x.set(event.clientX - 200);
+          y.set(event.clientY - 200);
         }}
-      ></div>
-
-      {/* Left Half: Hero Section */}
-      <div className="w-full md:w-1/2 p-5 md:p-10 z-0">
+        className="relative bg-slate-900 pl-11 md:pl-16"
+      >
+        {!reduced && (
+          <>
+            <motion.div
+              className="pointer-events-none fixed left-0 top-0 z-10 size-[400px]"
+              style={{ x: left, y: top, background: "radial-gradient(circle, #c4b5fd1a, transparent 70%)" }}
+            />
+            <motion.div
+              className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-purple-300"
+              style={{ scaleX: scrollYProgress }}
+            />
+          </>
+        )}
         <Hero />
+        <main className="mx-auto max-w-6xl px-4">
+          <About />
+          <Experience />
+          <Projects />
+        </main>
       </div>
-
-      {/* Right Half: Scrollable Content */}
-      <div className="w-full mt-8 md:w-1/2 p-5 md:overflow-y-auto md:h-full mb-10">
-        <About />
-        <Experience />
-        <Projects />
-      </div>
-    </div>
+    </MotionConfig>
   );
 }
 

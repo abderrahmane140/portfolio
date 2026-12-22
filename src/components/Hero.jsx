@@ -1,19 +1,64 @@
+import { motion } from "motion/react";
+import { useReveal } from "../useReveal";
 import { MdEmail } from "react-icons/md";
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+
+
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+];
 
 export default function Hero() {
-  const [activeLink, setActiveLink] = useState("");
+  const [activeLink, setActiveLink] = useState("#about");
 
-  const navLinks = [
-    { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-  ];
+  useEffect(() => {
+    const sections = navLinks.map(({ href }) => document.querySelector(href));
+    const update = () => {
+      const current = sections.findLast(
+        section => section.getBoundingClientRect().top <= window.innerHeight * 0.4
+      );
+      setActiveLink(current ? `#${current.id}` : "#about");
+    };
 
+    update();
+    window.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <header id="home" className="flex h-16 items-center justify-between px-2 md:px-8">
+      <SocialLinks />
+      <a className="hidden sm:block rounded border border-purple-300 px-6 py-2 text-purple-300 hover:bg-purple-300/10" href="mailto:bsarabderrahmane01@gmail.com">Say hi!</a>
+      <nav className="section-nav" aria-label="Main navigation">
+        <a href="#home" className="brand" aria-label="Back to top">
+          <img src="/m.png" alt="" className="w-6 md:w-8 h-auto" />
+        </a>
+        {navLinks.map(({ href, label }) => (
+          <a
+            key={href}
+            href={href}
+            aria-current={activeLink === href ? "location" : undefined}
+          >
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
+
+    </header>
+  );
+}
+
+function SocialLinks() {
+  const reveal = useReveal();
   const socialLinks = [
     { href: "mailto:bsarabderrahmane01@gmail.com", Icon: MdEmail, label: "Email" },
     { href: "https://github.com/abderrahmane140", Icon: FaGithub, label: "GitHub" },
@@ -21,99 +66,21 @@ export default function Hero() {
     { href: "https://x.com/bsr2781", Icon: FaXTwitter, label: "Twitter" },
   ];
 
-  useEffect(() => {
-  const sections = document.querySelectorAll("section");
-  const observerOptions = {
-    root: null,
-    rootMargin: "0px",
-    threshold: 0.3, // lowered threshold here
-  };
-
-  const observerCallback = (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        console.log("Active section:", entry.target.id);
-        setActiveLink(entry.target.id);
-      }
-    });
-  };
-
-  const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-  sections.forEach((section) => observer.observe(section));
-
-  return () => {
-    sections.forEach((section) => observer.unobserve(section));
-  };
-}, []);
-
-
   return (
-    <header className="p-6 md:p-10">
-      <div className="space-y-3">
-        <motion.h1 
-        className="text-2xl md:text-5xl font-source font-extrabold text-purple-300"
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        >
-           Bsar Abderrahmane 
-        </motion.h1>
-        <motion.h2 
-          className="text-sm md:text-xl font-bold text-purple-300"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-        >Full Stack Developer
-        </motion.h2>
-        <motion.p 
-        className="text-gray-400 text-sm md:text-base max-w-xs md:max-w-none"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2 }}
-        >
-          I bring accessible, pixel-perfect digital experiences to life on the web.
-        </motion.p>
-      </div>
-
-      {/* Navigation Links - hidden on small screens */}
-<nav className="mt-10 md:mt-20 hidden md:flex" aria-label="Main navigation">
-  <ul className="flex flex-col gap-2 text-gray-400 uppercase font-bold text-sm">
-    {navLinks.map(({ href, label }) => (
-      <li key={href}>
-        <button
-          onClick={() => {
-            const id = href.slice(1);
-            const el = document.getElementById(id);
-            el?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
-          className={`transition-colors duration-300 hover:text-purple-300 ${
-            activeLink === href.slice(1) ? "text-purple-300 font-bold" : ""
-          }`}
-        >
-          {label}
-        </button>
-      </li>
-    ))}
-  </ul>
-</nav>
-
-      {/* Social Links */}
-      <div className="mt-10 md:mt-40" aria-label="Social links">
-        <ul className="flex items-center gap-4">
-          {socialLinks.map(({ href, Icon, label }) => (
-            <li key={href}>
-              <a
+      <div className="flex justify-center" aria-label="Social links">
+        <ul className="flex items-center gap-2">
+          {socialLinks.map(({ href, Icon, label }, i) => (
+            <motion.li key={href} {...reveal(i * 0.07)}>
+              <motion.a whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }}
                 href={href}
                 aria-label={label}
-                className="text-white group hover:text-purple-300 transition-colors duration-300"
+                className="inline-grid h-11 w-11 place-items-center text-slate-400 hover:text-purple-300 transition-colors duration-300"
               >
-                <Icon size={28} />
-              </a>
-            </li>
+                <Icon size={24} />
+              </motion.a>
+            </motion.li>
           ))}
         </ul>
       </div>
-    </header>
   );
 }
